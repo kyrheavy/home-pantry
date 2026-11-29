@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review ingredients</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url_for('static', filename='pantry.css') }}">
+</head>
+<body>
+<main>
+<header class="top"><h1><img src="/static/icon.svg" alt="" class="logo">Review ingredients</h1><a href="/cook">Start again</a></header>
+<p>Nothing changes until you press Use from stock. Amounts are estimates: check them.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if row_errors %}
+<ul class="error" role="alert">
+{% for item in row_errors %}<li>Not read: row {{ item.position }}: {{ item.reason }}</li>{% endfor %}
+</ul>
+{% endif %}
+<form method="post" action="{{ url_for('cook_confirm', batch_id=batch_id) }}">
+{# Enter in a text field presses the first button, so that one must not write. #}
+<p><button type="submit" name="action" value="check" class="wide">Check for problems</button></p>
+{% for row in rows %}
+<fieldset class="panel">
+<legend>{{ row.name }}</legend>
+{% if row.recipe_amount %}<p class="soft">Recipe: {{ row.recipe_amount }}</p>{% endif %}
+<label><input type="checkbox" name="include-{{ row.index }}"{% if row.include %} checked{% endif %}> Use this</label>
+{% if row.note %}<p class="error">{{ row.note }}</p>{% endif %}
+<label>Product
+<select name="product-{{ row.index }}">
+<option value="">Not in my pantry</option>
+{% for value, label in row.products %}<option value="{{ value }}"{% if value == row.product %} selected{% endif %}>{{ label }}</option>{% endfor %}
+</select></label>
+{% if row.have %}<p class="soft">{{ row.have }}</p>{% endif %}
+<label>Amount to use <input type="text" inputmode="decimal" name="quantity-{{ row.index }}" value="{{ row.quantity }}"></label>
+<label>Unit
+<select name="unit-{{ row.index }}">
+<option value="">Choose a unit</option>
+{% for value, label in row.units %}<option value="{{ value }}"{% if value == row.unit %} selected{% endif %}>{{ label }}</option>{% endfor %}
+</select></label>
+</fieldset>
+{% endfor %}
+<button type="submit" name="action" value="use" class="wide use">Use from stock</button>
+</form>
+</main>
+</body>
+</html>

@@ -6,6 +6,8 @@ from dataclasses import asdict
 
 from flask import Flask, render_template, request
 
+from app import cook_web
+from app.cooking import KIND as COOK
 from app.grocy import Grocy, GrocyError
 from app.guard import protect
 from app.importing import AlreadyImported, Decision, problems, run_import
@@ -44,6 +46,7 @@ def create_app(grocy, store) -> Flask:
     app.config["MAX_FORM_PARTS"] = 5000
 
     protect(app)
+    cook_web.register(app, grocy, store)
 
     @app.errorhandler(413)
     def too_large(error):
@@ -105,7 +108,7 @@ def create_app(grocy, store) -> Flask:
     @app.post("/confirm/<batch_id>")
     def confirm(batch_id):
         rows = store.rows(batch_id)
-        if not rows:
+        if not rows or rows[0].get("kind") == COOK:
             return render_template("result.html", missing=True), 404
         if _started(store.results(batch_id)):
             return already_imported(batch_id)

@@ -82,6 +82,7 @@ READS = [("products", "products"), ("locations", "locations"), ("units", "quanti
 WRITES = [
     lambda g: g.create_product("Oats", 2, 3),
     lambda g: g.add_stock(7, 1.5, "2999-12-31", 2),
+    lambda g: g.consume(7, 1.5),
 ]
 
 
@@ -227,3 +228,24 @@ def test_read_timeout_is_an_error(server, client, monkeypatch):
     server.delay = 0.3
     with pytest.raises(GrocyError):
         client.products()
+
+
+def test_stock_maps_product_to_amount(server, client):
+    server.reply([{"product_id": "7", "amount": "2.5"}, {"product_id": 8, "amount": 3}])
+    assert client.stock() == {7: 2.5, 8: 3.0}
+    assert server.requests[-1][:2] == ("GET", "/api/stock")
+
+
+@pytest.mark.parametrize("body", [{}, [{"product_id": 7}], [{"product_id": 7, "amount": "x"}]])
+def test_unreadable_stock_is_an_error(server, client, body):
+    server.reply(body)
+    with pytest.raises(GrocyError):
+        client.stock()
+
+
+def test_consume_payload(server, client):
+    server.reply([])
+    client.consume(7, 1.5)
+    method, path, _, payload = server.requests[-1]
+    assert (method, path) == ("POST", "/api/stock/products/7/consume")
+    assert payload == {"amount": 1.5, "transaction_type": "consume", "spoiled": False}

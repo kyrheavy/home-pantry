@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooked</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url_for('static', filename='pantry.css') }}">
+</head>
+<body>
+<main>
+<header class="top"><h1><img src="/static/icon.svg" alt="" class="logo">Cooked</h1><a href="/">Add groceries</a></header>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if row_errors %}
+<ul class="error" role="alert">
+{% for item in row_errors %}<li>Not read: row {{ item.position }}: {{ item.reason }}</li>{% endfor %}
+</ul>
+{% endif %}
+{% if prompt %}
+<div class="panel">
+<label for="prompt">1. Copy this into ChatGPT, then add your recipe</label>
+<textarea id="prompt" rows="8" readonly>
+{{ prompt }}</textarea>
+<button type="button" id="copy" class="wide">Copy prompt</button>
+<p class="soft">It includes your food list. Copy it fresh each time.</p>
+</div>
+{% endif %}
+<form class="panel" method="post" action="/cook/preview">
+<label for="text">2. Paste ChatGPT's reply</label>
+<textarea id="text" name="text" rows="8" required>
+{{ text }}</textarea>
+<button type="submit" class="wide primary">Review ingredients</button>
+</form>
+<script src="/static/cook.js"></script>
+</main>
+</body>
+</html>

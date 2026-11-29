@@ -60,6 +60,23 @@ class Grocy:
             },
         )
 
+    def stock(self) -> dict[int, float]:
+        """Return {product id: amount in its stock unit} for what is in stock."""
+        reply = self._request("GET", "/api/stock")
+        try:
+            if not isinstance(reply, list):
+                raise TypeError
+            return {_id(item["product_id"]): float(item["amount"]) for item in reply}
+        except (KeyError, TypeError, ValueError):
+            raise GrocyError("Grocy sent an unreadable list of stock.") from None
+
+    def consume(self, product_id: int, amount: float) -> None:
+        self._request(
+            "POST",
+            f"/api/stock/products/{product_id}/consume",
+            {"amount": amount, "transaction_type": "consume", "spoiled": False},
+        )
+
     def _objects(self, entity: str) -> list[dict]:
         """Return the objects, with ids as int (some Grocy versions send text)."""
         reply = self._request("GET", f"/api/objects/{entity}")

@@ -16,13 +16,14 @@
 It is built on [Grocy](https://grocy.info) and adds two small web pages:
 
 - **iPhone scanner:** point the camera at a barcode. The picture freezes on the code it read, then you add it, use it, or create the product on the spot.
+- **Cooked:** paste ChatGPT's ingredient list for a recipe, review it, and take it out of stock.
 - **Receipt import:** paste ChatGPT's reading of a receipt or pantry description, review every row, then add it all. No API connection or API bill.
 
 | Service | Port | What it does |
 | --- | --- | --- |
 | Grocy | 9283 | The inventory itself: stock, expiry dates, recipes, shopping list |
 | Barcode Buddy | 9284 | Optional, for USB or Bluetooth scanners and the Android app |
-| Receipt import | 9285 | Pasted list to stock, after your review |
+| Receipt import and Cooked | 9285 | Pasted lists into and out of stock, after your review |
 | iPhone scanner | 9286 (HTTPS) | Camera scanning |
 | Certificate download | 9287 | Serves only the public certificate your phone needs |
 
@@ -46,6 +47,7 @@ What leaves your network:
 | A barcode number | [Open Food Facts](https://world.openfoodfacts.org) | The scanner sees a barcode Grocy does not know |
 | A barcode number | Barcode Buddy's lookup services | You scan through Barcode Buddy |
 | Whatever you paste or upload | ChatGPT | You choose to, by hand |
+| Your product names, units and amounts | ChatGPT | You paste the Cooked prompt |
 
 Grocy and Barcode Buddy are separate projects with their own behaviour; check their settings.
 
@@ -143,7 +145,17 @@ Good to know:
 
 The unit must be the product's stock unit. When you link a receipt name to a product, it is remembered. Each list can be added only once.
 
-## 6. Barcode Buddy (optional)
+## 6. After cooking
+
+1. Open `http://SERVER:9285/cook` and tap **Copy prompt**. It contains your current stock.
+2. Paste it into ChatGPT and describe or attach the recipe. You can also ask what to cook.
+3. Paste the reply into the same page and tap **Review ingredients**.
+4. Check each ticked row. Converted amounts are estimates.
+5. Tap **Use from stock**.
+
+Ingredients you do not stock, and rows with a unit that differs from the product's, start unticked. Using more than you have is refused. Each reply can be applied only once.
+
+## 7. Barcode Buddy (optional)
 
 Only needed for hardware scanners or its Android app. Open `http://SERVER:9284`, create a user, then set **Grocy API URL** to `http://grocy/api/` and give it a Grocy API key. If you do not want it, remove the `barcodebuddy` service from `compose.yaml`.
 
