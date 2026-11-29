@@ -515,3 +515,13 @@ def test_pages_use_no_inline_code(tmp_path):
     assert "default-src 'self'" in reply.headers["Content-Security-Policy"]
     assert "<style" not in reply.text and "style=" not in reply.text
     assert client.get("/static/pantry.css").status_code == 200
+
+
+@pytest.mark.parametrize("template", ["paste.html", "preview.html", "result.html"])
+def test_pages_link_the_logo(tmp_path, template):
+    app = create_app(FakeGrocy(), Store(str(tmp_path / "icon.db")))
+    with app.test_request_context():
+        page = app.jinja_env.get_template(template).render(batch_id="x", rows=[], results=[])
+    assert "/static/icon.svg" in page
+    reply = app.test_client().get("/static/icon.svg")
+    assert reply.status_code == 200 and reply.content_type.startswith("image/svg+xml")

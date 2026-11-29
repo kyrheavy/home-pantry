@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pantry import</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ url_for('static', filename='pantry.css') }}">
 </head>
 <body>
 <main>
-<header class="top"><h1>Add groceries</h1></header>
+<header class="top"><h1><img src="/static/icon.svg" alt="" class="logo">Add groceries</h1></header>
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 {% if row_errors %}
 <ul class="error" role="alert">

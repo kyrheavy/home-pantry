@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Home Pantry logo">
+  <rect width="180" height="180" fill="#1c6b43"/>
+  <rect x="55" y="27" width="70" height="22" rx="7" fill="#f2b441"/>
+  <path d="M60 52h60c0 8 22 11 22 30v56c0 10-8 17-18 17H56c-10 0-18-7-18-17V82c0-19 22-22 22-30z" fill="#fff"/>
+  <path d="M57 89h6v44h-6zm11 0h3v44h-3zm8 0h10v44H76zm15 0h3v44h-3zm8 0h6v44h-6zm11 0h3v44h-3zm8 0h5v44h-5z" fill="#16241c"/>
+</svg>

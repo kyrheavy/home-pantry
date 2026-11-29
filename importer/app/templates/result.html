@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Import result</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ url_for('static', filename='pantry.css') }}">
 </head>
 <body>
 <main>
-<header class="top"><h1>Import result</h1></header>
+<header class="top"><h1><img src="/static/icon.svg" alt="" class="logo">Import result</h1></header>
 {% if missing %}
 <p role="alert">This list was not found. Paste it again.</p>
 {% else %}

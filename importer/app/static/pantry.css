@@ -20,6 +20,7 @@ main { max-width: 34rem; margin: 0 auto; padding: 1rem 1rem calc(2rem + env(safe
 header.top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
 h1, h2 { font-family: var(--round); line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
 h1 { font-size: 1.5rem; }
+.logo { width: 2rem; height: 2rem; border-radius: .5rem; margin-right: .55rem; vertical-align: -.45rem; }
 h2 { font-size: 1.75rem; }
 a { color: var(--act); }
 p { margin: .5rem 0; }

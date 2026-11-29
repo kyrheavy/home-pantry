@@ -97,3 +97,11 @@ def test_security_headers(client):
 def test_days_limit_message(client):
     reply = client.post("/api/create", json={**CREATE, "default_days": 99999})
     assert reply.status_code == 400 and "36500" in reply.json["message"]
+
+
+def test_page_has_logo_and_home_screen_icon(client):
+    page = client.get("/").text
+    for path, kind in (("/static/icon.svg", "image/svg+xml"), ("/static/apple-touch-icon.png", "image/png")):
+        assert path in page
+        reply = client.get(path)
+        assert reply.status_code == 200 and reply.content_type.startswith(kind)

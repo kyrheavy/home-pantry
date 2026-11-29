@@ -1,13 +1,22 @@
-# Home Pantry
+<p align="center">
+  <img src="docs/images/logo.svg" alt="" width="96">
+</p>
+<h1 align="center">Home Pantry</h1>
+<p align="center">A self-hosted food inventory for your house. Know what you have, what is about to expire and what to buy, without typing every item.</p>
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1c6b43" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/self--hosted-Docker%20Compose-1c6b43" alt="Self-hosted with Docker Compose">
+  <img src="https://img.shields.io/badge/built%20on-Grocy-1c6b43" alt="Built on Grocy">
+</p>
 
-A self-hosted food inventory for your house. Know what you have, what is about to expire and what to buy, without typing every item.
+![Three phone screens: a scanned can with Add and Use buttons, a new product form, and a receipt review](docs/images/banner.png)
+
+<p align="center"><sub>Screenshots use made-up food. The camera picture is a drawing.</sub></p>
 
 It is built on [Grocy](https://grocy.info) and adds two small web pages:
 
 - **iPhone scanner:** point the camera at a barcode. The picture freezes on the code it read, then you add it, use it, or create the product on the spot.
 - **Receipt import:** paste ChatGPT's reading of a receipt or pantry description, review every row, then add it all. No API connection or API bill.
-
-![Scan, check, add](docs/flow.svg)
 
 | Service | Port | What it does |
 | --- | --- | --- |
