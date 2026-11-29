@@ -1,4 +1,6 @@
+import base64
 import logging
+import re
 
 import pytest
 
@@ -99,9 +101,16 @@ def test_days_limit_message(client):
     assert reply.status_code == 400 and "36500" in reply.json["message"]
 
 
-def test_page_has_logo_and_home_screen_icon(client):
-    page = client.get("/").text
-    for path, kind in (("/static/icon.svg", "image/svg+xml"), ("/static/apple-touch-icon.png", "image/png")):
-        assert path in page
-        reply = client.get(path)
-        assert reply.status_code == 200 and reply.content_type.startswith(kind)
+def test_page_has_logo(client):
+    assert "/static/icon.svg" in client.get("/").text
+    reply = client.get("/static/icon.svg")
+    assert reply.status_code == 200 and reply.content_type.startswith("image/svg+xml")
+
+
+def test_home_screen_icon_is_inside_the_page(client):
+    # iOS may fail to fetch an icon from a server with a private certificate.
+    reply = client.get("/")
+    found = re.search(r'<link rel="apple-touch-icon" href="data:image/png;base64,([^"]+)">', reply.text)
+    assert found
+    assert base64.b64decode(found[1]) == client.get("/static/apple-touch-icon.png").data
+    assert "img-src 'self' data:" in reply.headers["Content-Security-Policy"]
