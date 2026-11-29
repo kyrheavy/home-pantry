@@ -1,0 +1,20 @@
+.env
+.venv/
+.superpowers/
+__pycache__/
+.pytest_cache/
+config/
+data/
+pantry-backup-*.tar.gz
+*.old
+
+# Local working notes, not part of the project
+*-design.md
+*-plan.md
+.claude/
+.DS_Store
+*.pyc
+*.db
+*.pem
+*.key
+*.crt

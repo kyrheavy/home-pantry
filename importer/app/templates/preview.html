@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review items</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='pantry.css') }}">
+</head>
+<body>
+<main>
+<header class="top"><h1>Review items</h1><a href="/">Start again</a></header>
+<p>Nothing is added until you press Add to Grocy. A blank date means never expires.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if row_errors %}
+<p class="error">These rows could not be read and are not listed below:</p>
+<ul class="error" role="alert">
+{% for item in row_errors %}<li>Row {{ item.position }}: {{ item.reason }}</li>{% endfor %}
+</ul>
+{% endif %}
+<form method="post" action="{{ url_for('confirm', batch_id=batch_id) }}">
+{# Enter in a text field presses the first button, so that one must not add. #}
+<p><button type="submit" name="action" value="check" class="wide">Check for problems</button></p>
+{% for row in rows %}
+<fieldset class="panel">
+<legend>Row {{ row.position }}</legend>
+<label><input type="checkbox" name="include-{{ row.index }}"{% if row.include %} checked{% endif %}> Include</label>
+{% for note in row.notes %}<p class="error">{{ note }}</p>{% endfor %}
+<label>Name <input type="text" name="name-{{ row.index }}" value="{{ row.name }}"></label>
+<label>Product
+<select name="product-{{ row.index }}">
+{% if row.product not in row.products|map(attribute=0) %}<option value="" selected>Choose a product</option>{% endif %}
+{% for value, label in row.products %}<option value="{{ value }}"{% if value == row.product %} selected{% endif %}>{{ label }}</option>{% endfor %}
+</select></label>
+<label>Quantity <input type="text" inputmode="decimal" name="quantity-{{ row.index }}" value="{{ row.quantity }}"></label>
+<label>Unit
+<select name="unit-{{ row.index }}">
+<option value="">Choose a unit</option>
+{% for value, label in row.units %}<option value="{{ value }}"{% if value == row.unit %} selected{% endif %}>{{ label }}</option>{% endfor %}
+</select></label>
+<label>Location
+<select name="location-{{ row.index }}">
+<option value="">Choose a location</option>
+{% for value, label in row.locations %}<option value="{{ value }}"{% if value == row.location %} selected{% endif %}>{{ label }}</option>{% endfor %}
+</select></label>
+<label>Expiry date (YYYY-MM-DD){% if row.estimated %} <span class="chip">estimated</span>{% endif %}
+<input type="text" name="date-{{ row.index }}" value="{{ row.date }}" placeholder="YYYY-MM-DD"></label>
+</fieldset>
+{% endfor %}
+<button type="submit" name="action" value="add" class="wide add">Add to Grocy</button>
+</form>
+</main>
+</body>
+</html>

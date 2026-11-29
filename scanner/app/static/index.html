@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pantry">
+<meta name="theme-color" content="#eef2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111a15" media="(prefers-color-scheme: dark)">
+<title>Pantry scanner</title>
+<link rel="stylesheet" href="/static/pantry.css">
+<link rel="stylesheet" href="/static/scanner.css">
+</head>
+<body>
+<main>
+<header class="top">
+  <h1>Pantry</h1>
+  <p id="banner" role="status">Point at one barcode</p>
+</header>
+<div id="view" class="view">
+  <video id="video" playsinline muted></video>
+  <canvas id="frozen" hidden aria-label="The barcode that was read"></canvas>
+</div>
+
+<section id="scanning">
+  <button type="button" id="start" class="wide primary">Start camera</button>
+  <p id="camera-note" class="error" hidden></p>
+  <form id="typed">
+    <input id="code" inputmode="numeric" autocomplete="off" placeholder="Or type a barcode" aria-label="Barcode">
+    <button type="submit">Look up</button>
+  </form>
+</section>
+
+<section id="card" hidden>
+  <div class="panel">
+    <h2 id="title"></h2>
+    <p id="barcode" class="soft"></p>
+    <p id="stock" class="stock" hidden><strong id="stock-count"></strong><span id="stock-unit" class="soft"></span></p>
+    <p id="blocked" class="message unknown" hidden></p>
+    <div id="new-fields" hidden>
+      <label>Product<select id="product"></select></label>
+      <p id="similar" class="message unknown" hidden>You may already have this. Check the top of the Product list.</p>
+      <div id="brand-new">
+        <label>Name<input id="name" maxlength="200" autocomplete="off"></label>
+        <label>Location<select id="location"></select></label>
+        <label>Unit<select id="unit"></select></label>
+        <label>Usually lasts (days, optional)<input id="days" inputmode="numeric" autocomplete="off"></label>
+      </div>
+    </div>
+    <div id="amounts" hidden>
+      <label for="quantity" id="quantity-label">Quantity</label>
+      <div class="stepper">
+        <button type="button" id="less" class="quiet" aria-label="One less">&minus;</button>
+        <input id="quantity" inputmode="decimal" autocomplete="off">
+        <button type="button" id="more" class="quiet" aria-label="One more">+</button>
+      </div>
+      <label for="expiry" id="expiry-label">Expiry date (optional)</label>
+      <div class="date">
+        <input id="expiry" type="date">
+        <button type="button" id="no-expiry" class="quiet">Clear</button>
+      </div>
+    </div>
+    <p id="form-error" class="error" role="alert" hidden></p>
+    <div id="actions" class="pair" hidden>
+      <button type="button" id="add" class="add">Add</button>
+      <button type="button" id="use" class="use">Use</button>
+    </div>
+    <button type="button" id="create" class="wide add" hidden>Create and add</button>
+  </div>
+  <button type="button" id="wrong" class="wide quiet">Wrong item</button>
+</section>
+
+<section id="result" hidden>
+  <p id="result-text" class="message" role="alert"></p>
+  <button type="button" id="next" class="wide primary">Scan next</button>
+</section>
+</main>
+<script src="/static/zxing-browser.min.js"></script>
+<script src="/static/flow.js"></script>
+<script src="/static/scan.js"></script>
+</body>
+</html>

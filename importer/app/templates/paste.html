@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantry import</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='pantry.css') }}">
+</head>
+<body>
+<main>
+<header class="top"><h1>Add groceries</h1></header>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if row_errors %}
+<ul class="error" role="alert">
+{% for item in row_errors %}<li>Row {{ item.position }}: {{ item.reason }}</li>{% endfor %}
+</ul>
+{% endif %}
+<form class="panel" method="post" action="/preview">
+<label for="text">Paste the whole reply from ChatGPT</label>
+{# The browser drops one newline after the opening tag, so add one to drop. #}
+<textarea id="text" name="text" rows="15" required>
+{{ text }}</textarea>
+<button type="submit" class="wide primary">Review items</button>
+</form>
+</main>
+</body>
+</html>

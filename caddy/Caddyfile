@@ -1,0 +1,24 @@
+{
+	# Phones send no server name when connecting to an IP address.
+	default_sni {$PANTRY_HOST}
+}
+
+https://{$PANTRY_HOST}:9286 {
+	tls internal
+	reverse_proxy scanner:8000
+}
+
+# Plain HTTP, only so a phone can fetch the public root certificate.
+http://:9287 {
+	handle /root.crt {
+		root * /data/caddy/pki/authorities/local
+		header Content-Type application/x-x509-ca-cert
+		# The private key sits in the same folder: never serve it.
+		file_server {
+			hide *.key
+		}
+	}
+	handle {
+		respond 404
+	}
+}

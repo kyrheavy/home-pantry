@@ -1,0 +1,71 @@
+name: pantry
+
+services:
+  grocy:
+    image: lscr.io/linuxserver/grocy:latest
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - ./config/grocy:/config
+    ports:
+      - "9283:80"
+    restart: unless-stopped
+
+  barcodebuddy:
+    image: f0rc3/barcodebuddy:latest
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - ./config/barcodebuddy:/config
+    ports:
+      - "9284:80"
+    depends_on:
+      - grocy
+    restart: unless-stopped
+
+  importer:
+    build: ./importer
+    # The app needs no special privileges.
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      GROCY_URL: http://grocy
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-}
+      # Empty until you create the key in Grocy and put it in .env.
+      GROCY_API_KEY: ${GROCY_API_KEY:-}
+    volumes:
+      - ./data:/data
+    ports:
+      - "9285:8000"
+    depends_on:
+      - grocy
+    restart: unless-stopped
+
+  scanner:
+    build: ./scanner
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      GROCY_URL: http://grocy
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-}
+      GROCY_API_KEY: ${GROCY_API_KEY:-}
+    depends_on:
+      - grocy
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    environment:
+      PANTRY_HOST: ${PANTRY_HOST:-localhost}
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Holds the certificate authority and its private key.
+      - ./config/caddy:/data
+    ports:
+      - "9286:9286"
+      - "9287:9287"
+    depends_on:
+      - scanner
+    restart: unless-stopped
